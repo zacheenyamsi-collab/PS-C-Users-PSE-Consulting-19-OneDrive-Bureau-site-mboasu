@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contactez l'association MBOA'SU pour toute question, partenariat, adhésion ou projet culturel au Cameroun.">
+  <title>Contact | MBOA'SU – Association culturelle camerounaise</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Feuille de style personnalisée (si elle existe) -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* ============================================
+       VARIABLES (cohérentes avec le site)
+    ============================================ */
+    :root {
+      --bs-success: #00AEEF;
+      --bs-success-rgb: 0, 174, 239;
+    }
+
+    /* ============================================
+       HERO SPÉCIFIQUE PAGE CONTACT
+    ============================================ */
+    .hero-contact {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-contact::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, #00AEEF, #ffc107, #00AEEF);
+    }
+
+    /* ============================================
+       CARTES CONTACT
+    ============================================ */
+    .card-contact {
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: none;
+      border-radius: 1rem;
+    }
+    .card-contact:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.1) !important;
+    }
+    .info-item {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .info-item:last-child {
+      border-bottom: none;
+    }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8f9fa;
+      padding: 8px 16px;
+      border-radius: 40px;
+      transition: all 0.2s;
+      color: #00AEEF;
+      text-decoration: none;
+    }
+    .social-link:hover {
+      background: #00AEEF;
+      color: white;
+      transform: translateY(-2px);
+    }
+    .btn-send {
+      background: #00AEEF;
+      border: none;
+      padding: 12px 28px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-send:hover {
+      background: #0099cc;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0, 174, 239, 0.2);
+    }
+
+    /* ============================================
+       SURCHARGE BOOTSTRAP (lien actif dans navbar)
+    ============================================ */
+    .navbar .nav-link.active {
+      font-weight: 600;
+      color: #ffc107 !important;
+    }
+    .navbar-dark .navbar-nav .nav-link.active {
+      color: #ffc107;
+    }
+
+    /* ============================================
+       FOOTER
+    ============================================ */
+    footer {
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== NAVIGATION PRINCIPALE ==================== -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">
+      <i class="fas fa-tree me-2"></i>ASSOCIATION MBOA'SU
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="ballades.html">Ballades</a></li>
+        <li class="nav-item"><a class="nav-link" href="communautes.html">Journées des Communautés</a></li>
+        <li class="nav-item"><a class="nav-link" href="documentation.html">Centre de Documentation</a></li>
+        <li class="nav-item"><a class="nav-link" href="gastronomie.html">Gastronomie</a></li>
+        <li class="nav-item"><a class="nav-link" href="tourisme.html">Tourisme</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            À Propos
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="equipe.html">Équipe</a></li>
+            <li><a class="dropdown-item" href="blog.html">Blog</a></li>
+            <li><a class="dropdown-item" href="agendat.html">Agenda</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== HERO PAGE CONTACT ==================== -->
+<header class="hero-contact py-5">
+  <div class="container text-center py-4">
+    <div class="mb-3">
+      <span class="badge bg-success bg-opacity-25 text-success px-3 py-2 rounded-pill">
+        <i class="fas fa-headset me-1"></i> Service réactif
+      </span>
+    </div>
+    <h1 class="display-4 fw-bold text-success mb-3">
+      <i class="fas fa-envelope-open-text me-2"></i>Contactez-nous
+    </h1>
+    <p class="lead text-dark-emphasis w-75 mx-auto">
+      Une question, une collaboration, un projet culturel ? Notre équipe est à votre écoute.
+    </p>
+    <div class="mt-4">
+      <a href="#contactForm" class="btn btn-outline-success rounded-pill px-4">
+        Écrire un message <i class="fas fa-arrow-down ms-2"></i>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== SECTION CONTACT (INFOS + FORMULAIRE) ==================== -->
+<section class="container py-5" id="contactForm">
+  <div class="row g-5">
+    <!-- Colonne gauche : coordonnées -->
+    <div class="col-lg-6">
+      <div class="card card-contact shadow-sm h-100 border-0 rounded-4">
+        <div class="card-body p-4 p-lg-5">
+          <h2 class="h3 fw-bold text-success mb-4">
+            <i class="fas fa-address-card me-2"></i>Informations pratiques
+          </h2>
+          
+          <div class="info-item d-flex align-items-start">
+            <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+              <i class="fas fa-envelope text-success fs-5"></i>
+            </div>
+            <div>
+              <h5 class="fw-semibold mb-1">Email</h5>
+              <p class="mb-0 text-secondary">association.mboasu237@yahoo.com</p>
+            </div>
+          </div>
+
+          <div class="info-item d-flex align-items-start">
+            <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+              <i class="fas fa-phone-alt text-success fs-5"></i>
+            </div>
+            <div>
+              <h5 class="fw-semibold mb-1">Téléphone / WhatsApp</h5>
+              <p class="mb-0 text-secondary">+237 676 278 180 / 699 026 252 / 676 068 014</p>
+            </div>
+          </div>
+
+          <div class="info-item d-flex align-items-start">
+            <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+              <i class="fas fa-map-marker-alt text-success fs-5"></i>
+            </div>
+            <div>
+              <h5 class="fw-semibold mb-1">Adresse</h5>
+              <p class="mb-0 text-secondary">Meiganga, Région de l'Adamaoua, Cameroun</p>
+            </div>
+          </div>
+
+          <div class="info-item d-flex align-items-start">
+            <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+              <i class="fas fa-clock text-success fs-5"></i>
+            </div>
+            <div>
+              <h5 class="fw-semibold mb-1">Horaires d'ouverture</h5>
+              <p class="mb-0 text-secondary">Lundi – Vendredi : 8h00 – 17h00<br>Samedi : 9h00 – 12h00</p>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-2">
+            <h5 class="fw-semibold mb-3"><i class="fas fa-share-alt me-2 text-success"></i>Suivez-nous</h5>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="https://www.facebook.com/share/1Az5yjiUvY/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i> Facebook
+              </a>
+              <a href="https://wa.me/237676278180" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="WhatsApp">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+              </a>
+              <a href="#" class="social-link" aria-label="Instagram">
+                <i class="fab fa-instagram"></i> Instagram
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Colonne droite : formulaire de contact -->
+    <div class="col-lg-6">
+      <div class="card card-contact shadow-sm border-0 rounded-4">
+        <div class="card-body p-4 p-lg-5">
+          <h2 class="h3 fw-bold text-success mb-4">
+            <i class="fas fa-paper-plane me-2"></i>Envoyez-nous un message
+          </h2>
+          <form action="mailto:association.mboasu237@yahoo.com" method="post" enctype="text/plain" onsubmit="return confirm('Votre message va être ouvert dans votre client email. Confirmez-vous ?')">
+            <div class="mb-3">
+              <label for="name" class="form-label fw-semibold">Nom complet <span class="text-danger">*</span></label>
+              <input type="text" class="form-control form-control-lg" id="name" name="Nom" placeholder="Votre nom et prénom" required>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label fw-semibold">Adresse email <span class="text-danger">*</span></label>
+              <input type="email" class="form-control form-control-lg" id="email" name="Email" placeholder="exemple@domaine.com" required>
+            </div>
+            <div class="mb-3">
+              <label for="subject" class="form-label fw-semibold">Sujet <span class="text-danger">*</span></label>
+              <input type="text" class="form-control form-control-lg" id="subject" name="Sujet" placeholder="Partenariat, événement, adhésion..." required>
+            </div>
+            <div class="mb-4">
+              <label for="message" class="form-label fw-semibold">Message <span class="text-danger">*</span></label>
+              <textarea class="form-control" id="message" name="Message" rows="5" placeholder="Décrivez votre demande..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-success btn-send w-100 w-lg-auto rounded-pill">
+              <i class="fas fa-paper-plane me-2"></i>Envoyer le message
+            </button>
+            <p class="text-muted small mt-3 mb-0">
+              <i class="fas fa-info-circle"></i> Le formulaire ouvre votre logiciel de messagerie. Merci de votre confiance.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== APPEL À L'ACTION ==================== -->
+<section class="container py-4 mb-5">
+  <div class="row">
+    <div class="col-lg-10 mx-auto">
+      <div class="card border-success shadow-sm rounded-4 bg-light">
+        <div class="card-body text-center p-5">
+          <i class="fas fa-hands-helping fa-3x text-success mb-3"></i>
+          <h3 class="text-success fw-bold">Devenez acteur de la culture camerounaise</h3>
+          <p class="lead mb-3">Rejoignez l'association MBOA'SU, participez à nos projets ou proposez votre collaboration.</p>
+          <a href="mailto:association.mboasu237@yahoo.com" class="btn btn-outline-success rounded-pill px-4">
+            <i class="fas fa-envelope me-2"></i>Écrivez-nous directement
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="bg-success text-white text-center py-4">
+  <div class="container">
+    <p class="mb-0">© 2026 MBOA'SU — Association de promotion culturelle, touristique et gastronomique du Cameroun</p>
+    <small class="opacity-75">
+      <i class="fas fa-globe-africa me-1"></i> Meiganga - Cameroun
+       <i class="fas fa-globe-africa me-1"></i> Devellopeur Arno MBENDE
+    </small>
+  </div>
+</footer>
+
+<!-- Bootstrap JavaScript Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

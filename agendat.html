@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda | MBOA'SU - Gestion des événements</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+  
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">ASSOCIATION MBOA'SU</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="ballades.html">Ballades</a></li>
+        <li class="nav-item"><a class="nav-link" href="communautes.html">Journées Des Communautés</a></li>
+        <li class="nav-item"><a class="nav-link" href="documentation.html">Centre De Documentation</a></li>
+        <li class="nav-item"><a class="nav-link" href="gastronomie.html">Gastronomie</a></li>
+        <li class="nav-item"><a class="nav-link" href="tourisme.html">Tourisme</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            À Propos
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="equipe.html">Équipe</a></li>
+            <li><a class="dropdown-item" href="blog.html">Blog</a></li>
+            <li><a class="dropdown-item active" aria-current="page" href="agendat.html">Agenda</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="bg-light py-5">
+  <div class="container text-center py-4">
+    <h1 class="display-4 fw-bold text-success">Agenda des Événements</h1>
+    <p class="lead">Découvrez nos prochains événements culturels, touristiques et gastronomiques.</p>
+    <!-- Zone administration dynamique (boutons login/logout + ajout) -->
+    <div class="d-flex justify-content-center mt-4" id="adminControlZone"></div>
+  </div>
+</header>
+
+<!-- CONTENEUR DES ÉVÉNEMENTS -->
+<section class="container py-4">
+  <div id="eventsContainer" class="row g-4">
+    <!-- Les cartes événements seront injectées ici dynamiquement -->
+  </div>
+  <div id="noEventsMsg" class="text-center text-muted py-5 d-none">
+    <i class="fas fa-calendar-times fa-3x mb-3"></i>
+    <p>Aucun événement programmé pour le moment. Revenez bientôt !</p>
+  </div>
+</section>
+
+<footer class="bg-success text-white text-center py-3">
+  © 2026 MBOA'SU - Tous droits réservés
+</footer>
+
+<!-- MODAL CONNEXION ADMIN -->
+<div class="modal fade" id="adminLoginModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title"><i class="fas fa-lock me-2"></i>Accès administration</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+      <div class="modal-body">
+        <label for="adminPassword" class="form-label">Mot de passe administrateur</label>
+        <input type="password" class="form-control" id="adminPassword" placeholder="Entrez le mot de passe">
+        <div class="form-text">Mot de passe par défaut : <strong>arno</strong></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-success" id="confirmAdminLogin">Se connecter</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL AJOUTER / MODIFIER ÉVÉNEMENT -->
+<div class="modal fade" id="eventModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title" id="eventModalTitle"><i class="fas fa-calendar-plus me-2"></i>Événement</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+      <div class="modal-body">
+        <form id="eventForm">
+          <input type="hidden" id="eventId" value="">
+          <div class="mb-3">
+            <label for="eventTitle" class="form-label">Titre de l'événement *</label>
+            <input type="text" class="form-control" id="eventTitle" required placeholder="Ex: Festival des Cultures">
+          </div>
+          <div class="mb-3">
+            <label for="eventLocation" class="form-label">Lieu *</label>
+            <input type="text" class="form-control" id="eventLocation" required placeholder="Ville, lieu précis">
+          </div>
+          <div class="mb-3">
+            <label for="eventDate" class="form-label">Date *</label>
+            <input type="date" class="form-control" id="eventDate" required>
+          </div>
+          <div class="mb-3">
+            <label for="eventDesc" class="form-label">Description *</label>
+            <textarea class="form-control" id="eventDesc" rows="3" required placeholder="Description complète de l'événement..."></textarea>
+          </div>
+          <div class="alert alert-info small">
+            <i class="fas fa-info-circle"></i> Les visiteurs pourront s'inscrire via la page contact.
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-success" id="saveEventBtn">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // ----------------------------- CONFIGURATION -----------------------------
+  const STORAGE_KEY = "mboasu_events";
+  const ADMIN_PASSWORD = "admin123";   // mot de passe simple pour la démo
+
+  // État de l'admin (connecté ou non)
+  let isAdmin = false;
+
+  // Données des événements
+  let events = [];
+
+  // Éléments DOM
+  const eventsContainer = document.getElementById("eventsContainer");
+  const noEventsMsg = document.getElementById("noEventsMsg");
+  const adminControlZone = document.getElementById("adminControlZone");
+
+  // Références modals
+  const adminLoginModal = new bootstrap.Modal(document.getElementById("adminLoginModal"));
+  const eventModal = new bootstrap.Modal(document.getElementById("eventModal"));
+  const eventModalTitle = document.getElementById("eventModalTitle");
+  const eventForm = document.getElementById("eventForm");
+  const eventIdInput = document.getElementById("eventId");
+  const eventTitleInput = document.getElementById("eventTitle");
+  const eventLocationInput = document.getElementById("eventLocation");
+  const eventDateInput = document.getElementById("eventDate");
+  const eventDescInput = document.getElementById("eventDesc");
+  const saveEventBtn = document.getElementById("saveEventBtn");
+
+  // Helper: mois français abrégé (3 lettres majuscules)
+  function getFrenchMonthAbbr(monthIndex) {
+    const months = ["JAN", "FEV", "MAR", "AVR", "MAI", "JUIN", "JUI", "AOU", "SEP", "OCT", "NOV", "DEC"];
+    return months[monthIndex];
+  }
+
+  // Formater date ISO (YYYY-MM-DD) -> affichage "25 AVR"
+  function formatDateToDayMonth(dateStr) {
+    if (!dateStr) return "?? ???";
+    const date = new Date(dateStr);
+    if (isNaN(date.getTime())) return "?? ???";
+    const day = date.getDate();
+    const month = getFrenchMonthAbbr(date.getMonth());
+    return `${day} ${month}`;
+  }
+
+  // Charger les événements depuis localStorage, sinon initialiser avec les événements par défaut
+  function loadEventsFromStorage() {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) {
+      events = JSON.parse(stored);
+    } else {
+      // Événements par défaut (identiques à l'original)
+      events = [
+        { id: "evt1", title: "Festival des Cultures Camerounaises", location: "Douala, Cameroun", date: "2025-04-25", description: "Célébrez la diversité culturelle du Cameroun avec des danses traditionnelles, de la musique et des expositions artisanales." },
+        { id: "evt2", title: "Journée Gastronomique", location: "Yaoundé, Cameroun", date: "2025-05-10", description: "Dégustez les saveurs authentiques de la cuisine camerounaise avec des chefs locaux et des ateliers culinaires." },
+        { id: "evt3", title: "Visite Guidée du Mont Cameroun", location: "Buéa, Cameroun", date: "2025-05-15", description: "Explorez les sentiers du Mont Cameroun avec nos guides experts et découvrez la biodiversité unique de cette région." },
+        { id: "evt4", title: "Atelier d'Artisanat Traditionnel", location: "Bafoussam, Cameroun", date: "2025-05-22", description: "Apprenez les techniques ancestrales de tissage et de sculpture avec des artisans locaux." },
+        { id: "evt5", title: "Nuit des Étoiles au Lac Nyos", location: "Lac Nyos, Cameroun", date: "2025-06-05", description: "Admirez le ciel étoilé et partagez des contes traditionnels autour d'un feu de camp." },
+        { id: "evt6", title: "Semaine du Tourisme Durable", location: "Douala, Cameroun", date: "2025-06-12", description: "Conférences et ateliers sur le tourisme responsable et la préservation de l'environnement camerounais." }
+      ];
+      saveEventsToStorage();
+    }
+    // tri par date croissante
+    sortEventsByDate();
+  }
+
+  function sortEventsByDate() {
+    events.sort((a, b) => new Date(a.date) - new Date(b.date));
+  }
+
+  function saveEventsToStorage() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
+  }
+
+  // Rafraîchir l'affichage des cartes
+  function renderEvents() {
+    if (!eventsContainer) return;
+    eventsContainer.innerHTML = "";
+    if (events.length === 0) {
+      noEventsMsg.classList.remove("d-none");
+      return;
+    }
+    noEventsMsg.classList.add("d-none");
+
+    events.forEach(event => {
+      const col = document.createElement("div");
+      col.className = "col-lg-6";
+
+      const formattedDate = formatDateToDayMonth(event.date);
+      const dateParts = formattedDate.split(" ");
+      const dayNum = dateParts[0];
+      const monthAbbr = dateParts[1];
+
+      // Construction de la carte
+      let adminButtonsHtml = "";
+      if (isAdmin) {
+        adminButtonsHtml = `
+          <div class="d-flex gap-1">
+            <button class="admin-icon-btn btn-edit edit-event-btn" data-id="${event.id}" title="Modifier l'événement"><i class="fas fa-pen"></i></button>
+            <button class="admin-icon-btn btn-delete delete-event-btn" data-id="${event.id}" title="Supprimer l'événement"><i class="fas fa-trash-alt"></i></button>
+          </div>
+        `;
+      }
+
+      const cardHtml = `
+        <div class="card h-100 shadow-sm event-card">
+          <div class="card-body">
+            <div class="d-flex align-items-start justify-content-between mb-3">
+              <div class="d-flex align-items-center">
+                <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center text-center fw-bold" style="width: 65px; height: 65px; flex-direction: column; line-height: 1.2;">
+                  <span style="font-size: 1.2rem;">${dayNum}</span>
+                  <span style="font-size: 0.85rem;">${monthAbbr}</span>
+                </div>
+                <div class="ms-3">
+                  <h5 class="card-title text-success mb-1">${escapeHtml(event.title)}</h5>
+                  <p class="text-muted mb-0"><i class="fas fa-map-marker-alt me-1"></i> ${escapeHtml(event.location)}</p>
+                </div>
+              </div>
+              ${adminButtonsHtml}
+            </div>
+            <p class="card-text">${escapeHtml(event.description)}</p>
+            <div class="card-footer-actions">
+              <a href="contact.html" class="btn btn-success btn-sm"><i class="fas fa-calendar-check me-1"></i> S'inscrire</a>
+              ${isAdmin ? '<span class="text-muted small"><i class="fas fa-user-shield"></i> Mode admin</span>' : ''}
+            </div>
+          </div>
+        </div>
+      `;
+      col.innerHTML = cardHtml;
+      eventsContainer.appendChild(col);
+    });
+
+    // Attacher les événements admin après le rendu (uniquement si admin)
+    if (isAdmin) {
+      document.querySelectorAll(".edit-event-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const eventId = btn.getAttribute("data-id");
+          openEditModal(eventId);
+        });
+      });
+      document.querySelectorAll(".delete-event-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const eventId = btn.getAttribute("data-id");
+          deleteEventById(eventId);
+        });
+      });
+    }
+  }
+
+  // Helper échappement XSS
+  function escapeHtml(str) {
+    if (!str) return "";
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === "&") return "&amp;";
+      if (m === "<") return "&lt;";
+      if (m === ">") return "&gt;";
+      return m;
+    }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+      return c;
+    });
+  }
+
+  // ADMIN: Ajouter / modifier / supprimer
+  function openAddModal() {
+    eventIdInput.value = "";
+    eventTitleInput.value = "";
+    eventLocationInput.value = "";
+    eventDateInput.value = "";
+    eventDescInput.value = "";
+    eventModalTitle.innerHTML = '<i class="fas fa-plus-circle me-2"></i>Ajouter un événement';
+    eventModal.show();
+  }
+
+  function openEditModal(id) {
+    const event = events.find(ev => ev.id === id);
+    if (!event) return;
+    eventIdInput.value = event.id;
+    eventTitleInput.value = event.title;
+    eventLocationInput.value = event.location;
+    eventDateInput.value = event.date;
+    eventDescInput.value = event.description;
+    eventModalTitle.innerHTML = '<i class="fas fa-edit me-2"></i>Modifier l\'événement';
+    eventModal.show();
+  }
+
+  function saveEventHandler() {
+    // Validation
+    const title = eventTitleInput.value.trim();
+    const location = eventLocationInput.value.trim();
+    const date = eventDateInput.value;
+    const description = eventDescInput.value.trim();
+
+    if (!title || !location || !date || !description) {
+      alert("Veuillez remplir tous les champs obligatoires (*).");
+      return;
+    }
+
+    const id = eventIdInput.value;
+    if (id) {
+      // Modification
+      const index = events.findIndex(ev => ev.id === id);
+      if (index !== -1) {
+        events[index] = { ...events[index], title, location, date, description };
+        saveEventsToStorage();
+        sortEventsByDate();
+        renderEvents();
+        eventModal.hide();
+      } else {
+        alert("Événement introuvable.");
+      }
+    } else {
+      // Ajout : générer un ID unique
+      const newId = "evt_" + Date.now() + "_" + Math.random().toString(36).substr(2, 6);
+      const newEvent = { id: newId, title, location, date, description };
+      events.push(newEvent);
+      saveEventsToStorage();
+      sortEventsByDate();
+      renderEvents();
+      eventModal.hide();
+    }
+  }
+
+  function deleteEventById(id) {
+    if (confirm("Êtes-vous sûr de vouloir supprimer définitivement cet événement ?")) {
+      events = events.filter(ev => ev.id !== id);
+      saveEventsToStorage();
+      sortEventsByDate();
+      renderEvents();
+    }
+  }
+
+  // Gestion de la zone d'administration (boutons login/logout / add)
+  function updateAdminUI() {
+    if (!adminControlZone) return;
+    if (isAdmin) {
+      adminControlZone.innerHTML = `
+        <div class="admin-toolbar">
+          <span class="admin-badge"><i class="fas fa-user-cog me-1"></i>Administrateur</span>
+          <button class="btn btn-success btn-sm" id="addEventBtnAdmin"><i class="fas fa-plus-circle me-1"></i> Ajouter un événement</button>
+          <button class="btn btn-outline-secondary btn-sm" id="logoutAdminBtn"><i class="fas fa-sign-out-alt me-1"></i> Déconnexion</button>
+        </div>
+      `;
+      const addBtn = document.getElementById("addEventBtnAdmin");
+      if (addBtn) addBtn.addEventListener("click", () => openAddModal());
+      const logoutBtn = document.getElementById("logoutAdminBtn");
+      if (logoutBtn) logoutBtn.addEventListener("click", () => logoutAdmin());
+    } else {
+      adminControlZone.innerHTML = `
+        <div class="admin-toolbar">
+          <button class="btn btn-outline-success btn-sm" id="showAdminLoginBtn"><i class="fas fa-lock me-1"></i> Espace Admin (gérer événements)</button>
+        </div>
+      `;
+      const loginBtn = document.getElementById("showAdminLoginBtn");
+      if (loginBtn) loginBtn.addEventListener("click", () => adminLoginModal.show());
+    }
+  }
+
+  function loginAdmin(password) {
+    if (password === ADMIN_PASSWORD) {
+      isAdmin = true;
+      sessionStorage.setItem("mboasu_admin_logged", "true");
+      updateAdminUI();
+      renderEvents();     // Re-render avec les icônes admin
+      adminLoginModal.hide();
+    } else {
+      alert("Mot de passe incorrect. Accès refusé.");
+      document.getElementById("adminPassword").value = "";
+    }
+  }
+
+  function logoutAdmin() {
+    isAdmin = false;
+    sessionStorage.removeItem("mboasu_admin_logged");
+    updateAdminUI();
+    renderEvents();      // recharger l'affichage sans les contrôles admin
+  }
+
+  function checkStoredAdminSession() {
+    const storedAdmin = sessionStorage.getItem("mboasu_admin_logged");
+    if (storedAdmin === "true") {
+      isAdmin = true;
+    } else {
+      isAdmin = false;
+    }
+    updateAdminUI();
+    renderEvents();
+  }
+
+  // Initialisation complète de l'application
+  function init() {
+    loadEventsFromStorage();
+    checkStoredAdminSession();
+    // Écouteur du bouton de confirmation de login
+    document.getElementById("confirmAdminLogin").addEventListener("click", () => {
+      const pwdInput = document.getElementById("adminPassword");
+      loginAdmin(pwdInput.value);
+    });
+    // Sauvegarde via modal event
+    saveEventBtn.addEventListener("click", saveEventHandler);
+    // Permet de fermer la modale admin avec enter? optionnel
+    document.getElementById("adminPassword")?.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        loginAdmin(e.target.value);
+      }
+    });
+    // Re-render après chaque changement de taille éventuel
+    window.addEventListener("resize", () => {});
+  }
+
+  // Lancer l'application
+  init();
+</script>
+</body>
+</html>

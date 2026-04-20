@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | MBOA'SU – Articles culturels, touristiques et gastronomiques</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+   
+  </style>
+</head>
+<body>
+
+<!-- ==================== NAVIGATION AMÉLIORÉE ==================== -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">
+      <i class="fas fa-tree me-2"></i>ASSOCIATION MBOA'SU
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="ballades.html">Ballades</a></li>
+        <li class="nav-item"><a class="nav-link" href="communautes.html">Journées Des Communautés</a></li>
+        <li class="nav-item"><a class="nav-link" href="documentation.html">Centre De Documentation</a></li>
+        <li class="nav-item"><a class="nav-link" href="gastronomie.html">Gastronomie</a></li>
+        <li class="nav-item"><a class="nav-link" href="tourisme.html">Tourisme</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            À Propos
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="equipe.html">Équipe</a></li>
+            <li><a class="dropdown-item active" aria-current="page" href="blog.html">Blog</a></li>
+            <li><a class="dropdown-item" href="agendat.html">Agenda</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== HERO (EN-TÊTE) MODERNISÉ ==================== -->
+<header class="hero-blog py-5">
+  <div class="container text-center py-4 position-relative">
+    <div class="mb-3">
+      <span class="badge bg-success bg-opacity-25 text-success px-3 py-2 rounded-pill">
+        <i class="fas fa-pen-fancy me-1"></i> Nos dernières actualités
+      </span>
+    </div>
+    <h1 class="display-4 fw-bold text-success mb-3">
+      <i class="fas fa-blog me-2"></i>Blog
+    </h1>
+    <p class="lead text-dark-emphasis w-75 mx-auto">
+      Découvrez nos articles sur la culture, le tourisme et la gastronomie camerounaise. 
+      Récits, traditions, événements et coulisses de l'association MBOA'SU.
+    </p>
+    <div class="mt-4">
+      <a href="#articles" class="btn btn-outline-success rounded-pill px-4">
+        Explorer les articles <i class="fas fa-arrow-down ms-2"></i>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== SECTION BLOG POSTS ==================== -->
+<section class="container py-5" id="articles">
+  <div class="row g-4">
+
+    <!-- Article 1 - corrigé (balise cameroun mal fermée) -->
+    <div class="col-lg-4 col-md-6">
+      <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden">
+        <img src="assets/images/blog1.jpg" class="card-img-top" alt="Salon international des arts plastiques" style="height: 200px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title text-success fw-bold">Les Traditions Culturelles du Cameroun</h5>
+          <p class="card-text text-secondary">
+            Ce jeudi 4 novembre 2025, s’est ouvert le premier salon international des arts plastiques du Cameroun #SIAPCAM2025.
+            L’événement organisé par l’association culturelle Mboa’su du 4 au 6 novembre 2025 bénéficie de l’accompagnement du Ministère des Arts et de la Culture - MINAC.
+          </p>
+          <a href="#" class="btn btn-success lire-suite-btn rounded-pill">Lire la suite</a>
+          <!-- TEXTE CACHE CORRIGÉ (suppression de la balise <Cameroun> mal formée) -->
+          <div class="contenu-cache mt-3" style="display:none;">
+            <hr>
+            <p>Durant ce programme, monsieur Désiré Mbongue a tenu à apporter plus de précisions
+            sur l'organisation de cet évènement qui entend se positionner comme la plateforme
+            par excellence pour la promotion des arts plastiques et du génie camerounais.
+            N'oubliez pas le rendez-vous du jeudi 4 au samedi 6 décembre 2025 à l'esplanade
+            du musée national du Cameroun — Ministère des Arts et de la Culture, MINAC, 
+            Union européenne au Cameroun, Institut français du Cameroun.</p>
+          </div>
+        </div>
+        <div class="card-footer bg-transparent border-0 text-muted small">
+          <i class="far fa-calendar-alt me-1"></i> Publié le 03 décembre 2025
+        </div>
+      </div>
+    </div>
+
+    <!-- Article 2 -->
+    <div class="col-lg-4 col-md-6">
+      <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden">
+        <img src="assets/images/blog2.jpg" class="card-img-top" alt="Destinations touristiques" style="height: 200px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title text-success fw-bold">Destinations Touristiques Incontournables</h5>
+          <p class="card-text text-secondary">Ce jeudi 4 novembre 2025, s’est ouvert le premier salon international des arts plastiques du Cameroun #SIAPCAM2025. L’événement organisé par l’association culturelle Mboa’su bénéficie de l’accompagnement du MINAC.</p>
+          <a href="#" class="btn btn-success lire-suite-btn rounded-pill">Lire la suite</a>
+          <div class="contenu-cache mt-3" style="display:none;">
+            <hr>
+            <p>Pour les organisateurs, l’idée derrière ce projet est de mettre au devant de la scène les arts plastiques en faisant de cet événement une plateforme rassemblant entre autres les artistes camerounais et ceux venus d’ailleurs, les amateurs ainsi que les promoteurs culturels. 
+            Plus précisément, il est question d’offrir un cadre permettant aux artistes plasticiens de vivre de leur art, de vulgariser l’encadrement juridique des œuvres artistiques pour une protection optimale de ces œuvres de l’esprit. 
+            Union européenne au Cameroun, Institut français du Cameroun, CRTVweb, Ambassade de Suisse à Yaoundé, Ambassade de France au Cameroun. 
+            <strong>#art #artsplastiques #Cameroun</strong>.</p>
+          </div>
+        </div>
+        <div class="card-footer bg-transparent border-0 text-muted small">
+          <i class="far fa-calendar-alt me-1"></i> Publié le 10 avril 2026
+        </div>
+      </div>
+    </div>
+
+    <!-- Article 3 : Gastronomie -->
+    <div class="col-lg-4 col-md-6">
+      <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden">
+        <img src="assets/images/blog4.jpg" class="card-img-top" alt="Gastronomie camerounaise" style="height: 200px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title text-success fw-bold">La Gastronomie Camerounaise : Saveurs Authentiques</h5>
+          <p class="card-text text-secondary">Plongez dans les délices culinaires du Cameroun, des épices locales aux plats traditionnels comme le ndolé, le sangah ou le poisson braisé.</p>
+          <a href="#" class="btn btn-success lire-suite-btn rounded-pill">Lire la suite</a>
+          <div class="contenu-cache mt-3" style="display:none;">
+            <hr>
+            <p>La cuisine camerounaise est un véritable voyage des sens. Chaque région possède ses spécialités : le <strong>ndolé</strong> (feuilles d’amertume, arachides et poisson fumé) à Douala, le <strong>kok</strong> aux pois du Sud, le <strong>fufu de maïs</strong> et les sauces gombo à l’Ouest. L’association MBOA'SU organise régulièrement des ateliers culinaires pour faire découvrir ces trésors. Restez connectés !</p>
+          </div>
+        </div>
+        <div class="card-footer bg-transparent border-0 text-muted small">
+          <i class="far fa-calendar-alt me-1"></i> Publié le 5 avril 2026
+        </div>
+      </div>
+    </div>
+
+    <!-- Article 4 : Artisanat -->
+    <div class="col-lg-4 col-md-6">
+      <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden">
+        <img src="assets/images/blog.jpg" class="card-img-top" alt="Artisanat camerounais" style="height: 200px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title text-success fw-bold">L'Artisanat Camerounais : Un Patrimoine Vivant</h5>
+          <p class="card-text text-secondary">Découvrez l'artisanat traditionnel du Cameroun, des masques aux tissages, symboles de notre héritage culturel.</p>
+          <a href="#" class="btn btn-success lire-suite-btn rounded-pill">Lire la suite</a>
+          <div class="contenu-cache mt-3" style="display:none;">
+            <hr>
+            <p>Les tisserands bamilékés, les sculpteurs tikar ou les potières du Nord : chaque ethnie camerounaise excelle dans un art particulier. MBOA'SU soutient les coopératives locales et organise des expositions pour valoriser ce savoir-faire ancestral. Venez rencontrer les artisans lors de nos journées communautaires.</p>
+          </div>
+        </div>
+        <div class="card-footer bg-transparent border-0 text-muted small">
+          <i class="far fa-calendar-alt me-1"></i> Publié le 1er avril 2026
+        </div>
+      </div>
+    </div>
+
+    <!-- Article 5 : Événements culturels avec le rite Labi (contenu riche) -->
+    <div class="col-lg-4 col-md-6">
+      <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden">
+        <img src="assets/images/blog5.jpg" class="card-img-top" alt="Rite Labi Gbaya" style="height: 200px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title text-success fw-bold">Événements Culturels : Le « Labi », rite initiatique Gbaya</h5>
+          <p class="card-text text-secondary">Le Labi est un rite de passage symbolique chez les Gbaya, entre adolescence et âge adulte. Découvrez ses phases fascinantes.</p>
+          <a href="#" class="btn btn-success lire-suite-btn rounded-pill">Lire la suite</a>
+          <div class="contenu-cache mt-3" style="display:none;">
+            <hr>
+            <p><strong>Le 'Labi', rite d’initiation chez les Gbaya</strong><br>
+            Le ''Labi'' est un rite d’initiation Gbaya, symbolisant le passage de l'adolescence à l'âge adulte des jeunes garçons. Ces jeunes garçons, au cours du "Labi" participent à diverses cérémonies et épreuves physiques, considérées comme des étapes importantes, qui marquent le changement de leur statut social au sein de la communauté. Aujourd’hui, ce rituel tend à disparaître à cause de l’influence des cultures étrangères, mais aussi à cause du manque de relais de transmission. D'où l'intérêt pour l'association MBOA'SU de mettre en lumière cet héritage ancestral.</p>
+            <p><strong>I - LE DÉROULEMENT DU "LABI" :</strong><br>
+            1. Hebôko lai ou le recrutement<br>
+            2. Toka-labi ou l’entrée dans le monde du Labi<br>
+            3. Tua-Tok (« maison du sang ») ou la résurrection<br>
+            4. Tua-gbang ou l’apprentissage d’un nouveau savoir<br>
+            5. Zua-labi ou le baptême<br>
+            6. Danga-labi ou le retour au village<br>
+            À la fin, les initiés sont considérés comme des hommes et gardent des souvenirs mémorables. Source : Nina Songo.</p>
+            <p><em>Si vous souhaitez enrichir notre post d'un autre aspect de la culture Gbaya, n’hésitez pas à nous contacter.</em></p>
+          </div>
+        </div>
+        <div class="card-footer bg-transparent border-0 text-muted small">
+          <i class="far fa-calendar-alt me-1"></i> Publié le 23 septembre 2024
+        </div>
+      </div>
+    </div>
+
+    <!-- Article 6 : Tourisme écoresponsable -->
+    <div class="col-lg-4 col-md-6">
+      <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden">
+        <img src="assets/images/blog6.jpg" class="card-img-top" alt="Plage de Grand Batanga" style="height: 200px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title text-success fw-bold">Le Tourisme Écoresponsable au Cameroun</h5>
+          <p class="card-text text-secondary">Comment voyager de manière responsable tout en découvrant la beauté naturelle du Cameroun. Focus sur Grand Batanga.</p>
+          <a href="#" class="btn btn-success lire-suite-btn rounded-pill">Lire la suite</a>
+          <div class="contenu-cache mt-3" style="display:none;">
+            <hr>
+            <p>Un lieu à voir, des moments à vivre, chers amoureux de la culture de Meiganga et d'ailleurs. 
+            Vous rêvez d'une plage mieux que celle de Kribi, originale et fantasmagorique ? La plage de <strong>Grand Batanga</strong> n'attend plus que vous. Situé à 15h45 du Chef-lieu du Département de Meiganga, à 9 kilomètres de Kribi en direction du port en eau profonde, Grand Batanga est un village de pêcheurs et une station balnéaire à visiter. 
+            Ce régal de plage au sable fin gris, bordé de cocotiers, vous fait déjà rêver ? 
+            Abonnez-vous à notre page Facebook de l'association MBOA'SU pour ne rien manquer de nos excursions écotouristiques.</p>
+          </div>
+        </div>
+        <div class="card-footer bg-transparent border-0 text-muted small">
+          <i class="far fa-calendar-alt me-1"></i> Publié le 21 septembre 2024
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message si aucun article (optionnel) -->
+  <div class="text-center mt-5">
+    <a href="contact.html" class="btn btn-outline-success rounded-pill px-4">
+      <i class="fas fa-newspaper me-2"></i>Proposer un article
+    </a>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="bg-success text-white text-center py-4">
+  <div class="container">
+    <p class="mb-0">© 2026 MBOA'SU — Association de promotion culturelle, touristique et gastronomique du Cameroun</p>
+    <small class="opacity-75">Suivez-nous sur les réseaux</small>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Gestion du bouton "Lire la suite / Réduire" pour chaque article
+  document.querySelectorAll('.lire-suite-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      let contenuCache = this.nextElementSibling;
+      // Vérifie si l'élément suivant est bien le contenu caché (div avec classe contenu-cache)
+      if (contenuCache && contenuCache.classList && contenuCache.classList.contains('contenu-cache')) {
+        if (contenuCache.style.display === "none" || getComputedStyle(contenuCache).display === "none") {
+          contenuCache.style.display = "block";
+          this.textContent = "Réduire";
+          this.classList.add("btn-outline-success");
+          this.classList.remove("btn-success");
+        } else {
+          contenuCache.style.display = "none";
+          this.textContent = "Lire la suite";
+          this.classList.remove("btn-outline-success");
+          this.classList.add("btn-success");
+        }
+      } else {
+        // Fallback : rechercher le contenu-cache dans le même card-body
+        let parentCard = this.closest('.card-body');
+        if (parentCard) {
+          let cacheDiv = parentCard.querySelector('.contenu-cache');
+          if (cacheDiv) {
+            if (cacheDiv.style.display === "none" || getComputedStyle(cacheDiv).display === "none") {
+              cacheDiv.style.display = "block";
+              this.textContent = "Réduire";
+              this.classList.add("btn-outline-success");
+              this.classList.remove("btn-success");
+            } else {
+              cacheDiv.style.display = "none";
+              this.textContent = "Lire la suite";
+              this.classList.remove("btn-outline-success");
+              this.classList.add("btn-success");
+            }
+          }
+        }
+      }
+    });
+  });
+
+  // Option : permettre aux liens de navigation de rester actifs (géré par bootstrap avec la classe active)
+  // Aucune action supplémentaire nécessaire
+</script>
+</body>
+</html>
